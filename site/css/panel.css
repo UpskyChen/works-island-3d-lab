@@ -200,6 +200,9 @@
 @media (max-width: 439px) {
   .toolbar [data-act="tilt"]:not([hidden]) ~ [data-act="list"] { display: none; }
 }
+@media (max-width: 359px) {
+  .toolbar [data-act="list"] { display: none; }
+}
 /* 小於 700px：詳情卡改為底部滑出；工具列只顯示圖示 */
 @media (max-width: 699px) {
   .detail {

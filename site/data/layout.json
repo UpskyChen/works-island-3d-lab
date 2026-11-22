@@ -9,12 +9,11 @@
       "gap": 46,
       "cellOrder": {
         "subjects": [
+          "跨科練功",
           "英文",
           "藝文",
           "數學",
-          "社會",
-          "國語",
-          "自然"
+          "社會"
         ]
       },
       "islands": {
@@ -233,12 +232,11 @@
       "gap": 40,
       "cellOrder": {
         "subjects": [
+          "跨科練功",
           "英文",
           "藝文",
           "數學",
-          "社會",
-          "國語",
-          "自然"
+          "社會"
         ]
       },
       "islands": {
@@ -429,12 +427,11 @@
       "gap": 22,
       "cellOrder": {
         "subjects": [
+          "跨科練功",
           "英文",
           "藝文",
           "數學",
-          "社會",
-          "國語",
-          "自然"
+          "社會"
         ]
       },
       "islands": {
@@ -627,8 +624,7 @@
     "數學": "board",
     "社會": "globe",
     "藝文": "note",
-    "國語": "book",
-    "自然": "sprout"
+    "跨科練功": "book"
   },
   "scenery": {
     "campus": {
@@ -644,6 +640,8 @@
     },
     "subjects": {
       "landmark": "l-library",
+      "landmarkAnchor": [0.76, 0.30],
+      "landmarkBounds": [1.85, 1.32, 0.62],
       "items": [
         "tree",
         "bush",

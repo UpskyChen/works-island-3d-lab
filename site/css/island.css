@@ -1,5 +1,8 @@
 /* 地圖舞台、2.5D 島嶼（頂面、岸線、側面厚度、倒影）、裝飾、步道、節點膠囊、連線、視差圖層、環境與開場動畫 */
-.stage-wrap { position: relative; overflow-x: clip; --stage-h: clamp(560px, calc(100svh - 40px), 880px); }
+.stage-wrap {
+  position: relative; overflow-x: clip;
+  --stage-h: clamp(220px, calc(100svh - var(--header-height, 120px) - 12px), 920px);
+}
 .stage {
   position: relative; height: var(--stage-h); border-radius: 26px; overflow: hidden;
   background: radial-gradient(120% 90% at 50% 40%, var(--sea) 55%, var(--sea-deep) 100%);
@@ -129,7 +132,10 @@
 .links.has-active .link.is-active .link-base { opacity: .35; }
 .link.is-active .link-flow { opacity: 1; animation: flow .9s linear 4; } /* 流動幾圈就停（停下後仍是高亮虛線），不讓整張地圖一直重畫 */
 @keyframes flow { to { stroke-dashoffset: -32; } }
-.links.is-hidden { display: none; }
+.links.is-hidden .link:not(.is-active),
+.stage.is-panorama .cell-tint,
+.stage.is-panorama .cell-lot,
+.stage.is-panorama .sign { display: none; }
 
 /* ---------- 節點膠囊 ---------- */
 .node { cursor: pointer; outline: none; }
@@ -141,7 +147,8 @@
 .node .cap-name { fill: var(--text); font-size: 14px; font-weight: 700; pointer-events: none; }
 .node.st-live .cap-status { color: var(--st-live-ink); }
 .node.st-noted .cap-status { color: var(--st-noted-ink); }
-.node.st-frozen .cap-status { color: var(--st-frozen-ink); }
+.node.st-frozen .cap-status, .node.st-paused .cap-status { color: var(--st-frozen-ink); }
+.node.st-development .cap-status { color: var(--accent); }
 .node .cap-ring { fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0; }
 .node .cap-hit { fill: transparent; }
 .node .cap-rel { font-size: 12px; font-weight: 700; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
@@ -170,7 +177,6 @@
 
 /* 手機：地圖高一點、留空間給下方的面板 */
 @media (max-width: 699px) {
-  .stage-wrap { --stage-h: clamp(440px, 72svh, 640px); }
   .stage { border-radius: 20px; }
   .boat.b1 { top: 3%; }
 }
@@ -248,3 +254,5 @@
   .stamp-ring, .stamp-ring2, .stamp-check { stroke: #ff9a80; }
   .stamp-text { fill: #ff9a80; }
 }
+.node[data-id="xikou-studio"] .cap-body { fill: #ffe4a3; stroke: #89531d; stroke-width: 2px; }
+.node[data-id="xikou-studio"] .cap-name { fill: #422c19; font-weight: 800; }

@@ -32,13 +32,18 @@ async function start() {
   setText(model.ui);
   setStatusLegend(model.statusLegend);
   applyText();
-  const app = { selected: null, lastId: null, mode: 'map', linksOn: true, dimmed: null, layoutKey: null, tour: null, pending: null };
+  const app = { selected: null, lastId: null, mode: 'map', linksOn: false, dimmed: null, layoutKey: null, tour: null, pending: null };
   const progress = createProgress(model);
   const guide = createGuide($('guide'));
 
   renderHeader(model);
   renderLegend(model);
-  if (window.innerWidth < 1000) $('about').open = false; // 窄螢幕先收合「關於我」，讓地圖早點出現
+  const header = document.querySelector('.top');
+  const measureHeader = () => {
+    document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  };
+  measureHeader();
+  new ResizeObserver(measureHeader).observe(header);
 
   const stage = $('stage');
   let s3d = null; // 3D 模組載好後才建立（見「啟動」）
@@ -56,6 +61,7 @@ async function start() {
     if (isOverlay(toolbar)) ins.bottom = Math.max(ins.bottom, toolbar.offsetHeight + 28);
     const legend = $('legend');
     if (isOverlay(legend)) ins.bottom = Math.max(ins.bottom, legend.offsetHeight + 28);
+    if (window.matchMedia('(max-width: 699px)').matches) ins.top = 100; // 留出小貓與提示泡泡的位置
     if (isOverlay(panelEl) && !panelEl.classList.contains('is-collapsed')) ins.right = panelEl.offsetWidth + 28;
     if (detail.isSticky()) {
       const pos = getComputedStyle(detailEl).position;
@@ -318,11 +324,11 @@ async function start() {
   }
 
   // ---------- 右側面板收合 ----------
-  function setPanelCollapsed(c) {
+  function setPanelCollapsed(c, animate = true) {
     panelEl.classList.toggle('is-collapsed', c);
     $('panel-open').hidden = !c;
     panelEl.querySelector('.panel-toggle').setAttribute('aria-expanded', String(!c));
-    map.refit(true);
+    map.refit(animate);
   }
   panelEl.querySelector('.panel-toggle').addEventListener('click', () => setPanelCollapsed(true));
   $('panel-open').addEventListener('click', () => setPanelCollapsed(false));
@@ -348,11 +354,8 @@ async function start() {
   stage.classList.remove('is-pending');
   stage.removeAttribute('aria-busy');
   build(true);
-  // 面板預設：寬螢幕展開，其餘收合（浮在地圖上時才有作用）
-  const startCollapsed = isOverlay(panelEl) && stage.clientWidth < 1360;
-  panelEl.classList.toggle('is-collapsed', startCollapsed);
-  $('panel-open').hidden = !startCollapsed;
-  map.refit(false);
+  // 浮動面板預設收合，讓第一屏保留完整海圖。
+  setPanelCollapsed(isOverlay(panelEl), false);
   map.fitPanorama(false);
   const initial = app.pending || currentId();
   if (initial && model.byId[initial]) select(initial, { source: 'init', push: false, animate: false });
@@ -394,10 +397,9 @@ function sentences(text) {
 function renderHeader(model) {
   const { meta, intro } = model;
   document.title = meta.title;
-  $('site-owner').textContent = meta.owner;
   $('site-title').textContent = meta.title;
   const ss = sentences(intro.text);
-  $('tagline').textContent = ss[0] || '';
+  $('tagline').textContent = ss[1] || ss[0] || '';
   $('total-header').textContent = String(model.works.length);
   $('total-panel').textContent = t('panel.count', { n: model.works.length });
   $('about-heading').textContent = intro.heading || '';

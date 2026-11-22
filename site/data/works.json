@@ -3,15 +3,15 @@
     "countsByZone": {
       "campus": 3,
       "frozen": 2,
-      "games": 2,
-      "subjects": 7,
+      "games": 4,
+      "subjects": 6,
       "tools": 2
     },
-    "dataVersion": "2026-10-26",
+    "dataVersion": "2026-11-22",
     "owner": "Upsky（阿喵老師）",
     "sourceOfTruth": "本檔由站主本人提供的網址與 repo 逐件驗證後整理。任何欄位不足處保持空白或照實註記，禁止自行編造作品、數字、功能或連結。",
     "title": "阿喵老師的作品島",
-    "totalWorks": 16,
+    "totalWorks": 17,
     "schemaVersion": 2,
     "upgradeNote": "v2 升級（2026-10-26）：連線改為正式資料紀錄（新增 id、type、status）；每件作品新增 statusKey 與 verification（驗證狀態）欄位；新增 statusLegend 狀態圖例定義。其餘作品內容、連結、註記與 v1 完全相同，未經站主確認不得改寫。"
   },
@@ -28,34 +28,25 @@
       "name": "校園主站與延伸"
     },
     {
-      "count": 7,
-      "emptySubzones": [
-        {
-          "name": "國語",
-          "note": "目前尚無獨立作品"
-        },
-        {
-          "name": "自然",
-          "note": "目前尚無獨立作品（相關科學實驗內容目前在 3D 校園內）"
-        }
-      ],
+      "count": 6,
+      "emptySubzones": [],
       "id": "subjects",
       "name": "教材區",
       "subzones": [
-        "國語",
+        "跨科練功",
+        "英文",
         "數學",
         "社會",
-        "自然",
-        "英文",
         "藝文"
       ]
     },
     {
-      "count": 2,
+      "count": 4,
       "id": "games",
       "name": "遊戲區",
       "subzones": [
         "棋藝",
+        "卡牌",
         "益智",
         "練習",
         "學生作品",
@@ -70,8 +61,8 @@
     {
       "count": 2,
       "id": "frozen",
-      "name": "凍結區",
-      "note": "凍結是站主主動的投入產出比判斷，不是失敗或爛尾，呈現語氣保持中性。"
+      "name": "創作典藏館",
+      "note": "保留作品的原型與開發歷程。各件作品目前的進度請見作品卡。"
     }
   ],
   "works": [
@@ -185,6 +176,32 @@
       "zone": "campus"
     },
     {
+      "id": "xikou-studio",
+      "name": "溪口練功王國",
+      "zone": "subjects",
+      "subzone": "跨科練功",
+      "audience": "國小高年級學生",
+      "approach": "選一本課本、帶著夥伴闖關，累積經驗值與徽章。首頁提供五上與六上的課本入口。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "跨科",
+        "闖關練習"
+      ],
+      "links": [
+        {
+          "label": "進入溪口練功王國",
+          "url": "https://upsky0210.github.io/Xikou-Studio/"
+        }
+      ],
+      "verification": {
+        "level": "verified-live",
+        "levelLabel": "已確認首頁",
+        "date": "2026-11-18",
+        "note": "已開啟首頁並確認選書入口。"
+      }
+    },
+    {
       "approach": "把紙本內容做成網站測驗：英翻中線上練習，另一站殼版本依年級分級選字（低年級 1–302 字、三年級 303–436、四年級 437–633、五年級 634–915、六年級 916–1210）。",
       "audience": "國小學生",
       "displayNote": "紙本原作是校內其他老師製作的，Upsky 做的是網站數位化。展示必須照實註明，不得寫成他的原創教材內容。",
@@ -202,9 +219,7 @@
       "name": "英文千字王",
       "problem": "校內既有的千字王紙本教材未按年級程度組織，學生使用率低、不易反覆練習。",
       "related": [
-        "english-speaking-coach",
-        "english-ww7",
-        "english-ww8"
+        "english-speaking-coach"
       ],
       "result": "兩個 Google Sites 站殼上線使用中（內容為同一工具，計 1 件）。",
       "status": "已上線",
@@ -235,9 +250,7 @@
       "name": "英文口說練習 English Speaking Coach",
       "problem": "英文口說需要「聽朗讀、跟著說、被辨識回饋」的循環，課堂上逐一練習的時間有限。",
       "related": [
-        "english-1000-words",
-        "english-ww7",
-        "english-ww8"
+        "english-1000-words"
       ],
       "result": "正式版在 sky-english 站的口說練習頁。舊的 englishspeak 站是練習版本，已由站主指示不收錄，不要放它的連結。",
       "status": "已上線（正式版）",
@@ -253,72 +266,6 @@
         "levelLabel": "已驗證・線上運作",
         "date": "2026-10-26",
         "note": "sky-english 口說練習頁實際開啟確認（朗讀、跟讀辨識、AI 虛擬人助理）；此為正式版，舊 englishspeak 站不收錄。"
-      },
-      "zone": "subjects"
-    },
-    {
-      "approach": "站名「WW7 測驗」，內容含英文單字線上測驗與各課、句型、數字測驗等子頁。",
-      "audience": "五年級學生",
-      "id": "english-ww7",
-      "links": [
-        {
-          "label": "WW7 測驗站",
-          "url": "https://sites.google.com/skps.tp.edu.tw/new-english-words-sky/"
-        }
-      ],
-      "name": "英文單字練習 WW7（五上）",
-      "problem": "五上英文單字需要配合課本版本反覆練習與測驗。",
-      "related": [
-        "english-1000-words",
-        "english-speaking-coach",
-        "english-ww8"
-      ],
-      "result": "Google Sites 上線使用中。原始子頁連結曾有 404，展示連結一律用站首頁，不要猜子頁網址。",
-      "status": "已上線（以站首頁為準）",
-      "statusKey": "noted",
-      "subzone": "英文",
-      "tags": [
-        "英文",
-        "五上"
-      ],
-      "verification": {
-        "level": "verified-partial",
-        "levelLabel": "部分驗證・以首頁為準",
-        "date": "2026-10-26",
-        "note": "站首頁實際開啟確認；原始子頁連結曾出現 404，展示一律連首頁，不猜子頁網址。"
-      },
-      "zone": "subjects"
-    },
-    {
-      "approach": "按 Lesson 1–4 組織單字與片語，含填字挑戰、英翻中四選一、TTS 朗讀、防作弊設計與錯題整理。",
-      "audience": "五年級學生",
-      "id": "english-ww8",
-      "links": [
-        {
-          "label": "WW8 練習站",
-          "url": "https://sites.google.com/skps.tp.edu.tw/english-words/%E9%A6%96%E9%A0%81"
-        }
-      ],
-      "name": "英文單字練習 WW8（五下）",
-      "problem": "五下英文單字與片語需要按課次反覆練習，紙本練習缺少即時回饋。",
-      "related": [
-        "english-1000-words",
-        "english-speaking-coach",
-        "english-ww7"
-      ],
-      "result": "Google Sites 上線使用中，署名 Made by Upsky (skps)。",
-      "status": "已上線",
-      "statusKey": "live",
-      "subzone": "英文",
-      "tags": [
-        "英文",
-        "五下"
-      ],
-      "verification": {
-        "level": "verified-live",
-        "levelLabel": "已驗證・線上運作",
-        "date": "2026-10-26",
-        "note": "Google Sites 實際開啟確認，上線使用中。"
       },
       "zone": "subjects"
     },
@@ -488,6 +435,46 @@
       "zone": "games"
     },
     {
+      "id": "chess-skills",
+      "name": "阿喵老師的棋藝教室",
+      "zone": "games",
+      "subzone": "棋藝",
+      "status": "站主提供入口",
+      "statusKey": "noted",
+      "links": [
+        {
+          "label": "進入棋藝教室",
+          "url": "https://sites.google.com/st.skps.tp.edu.tw/chess-skills/%E9%A6%96%E9%A0%81"
+        }
+      ],
+      "verification": {
+        "level": "owner-provided",
+        "levelLabel": "站主提供",
+        "date": "2026-11-22",
+        "note": "名稱與首頁網址由站主提供。"
+      }
+    },
+    {
+      "id": "skypoker",
+      "name": "阿喵老師的卡牌世界",
+      "zone": "games",
+      "subzone": "卡牌",
+      "status": "站主提供入口",
+      "statusKey": "noted",
+      "links": [
+        {
+          "label": "進入卡牌世界",
+          "url": "https://sites.google.com/st.skps.tp.edu.tw/skypoker/%E9%A6%96%E9%A0%81"
+        }
+      ],
+      "verification": {
+        "level": "owner-provided",
+        "levelLabel": "站主提供",
+        "date": "2026-11-22",
+        "note": "名稱與首頁網址由站主提供。"
+      }
+    },
+    {
       "approach": "第一人稱 3D 物理破壞遊戲（Three.js＋cannon-es）：投擲彈藥摧毀狗狗堡壘。15 關故事模式，另有死鬥、快樂、飛最高共 4 種模式、8 種特殊彈藥，支援手機觸控；模型與音效均為程式生成，無外部素材。",
       "audience": "學生",
       "id": "angry-cat",
@@ -589,7 +576,7 @@
     {
       "approach": "以 Google Apps Script 自建，資料存在使用者自己的 Google Drive；學校網域版可由管理員直接部署給全校老師。與 Claude 合作兩個多月完成個人版與學校版。",
       "audience": "個人／全校老師（學校網域版）",
-      "freezeReason": "lag 是 GAS 的結構性天花板，繼續修的投入產出比遞減，因此方向改為凍結成作品、寫完整覆盤，不再追著修。",
+      "freezeReason": "Google Apps Script（GAS）環境下仍有操作卡頓。考量改善效能所需的投入，目前暫停開發，覆盤待寫。",
       "id": "skynote",
       "links": [
         {
@@ -601,8 +588,8 @@
       "problem": "需要一個資料握在自己手上、零成本的 Notion-like 筆記系統。",
       "related": [],
       "result": "功能完成。其價值經站主驗證為「零成本＋資料自有＋學校網域可部署」的架構，而不是操作順暢度。",
-      "status": "凍結成作品・覆盤待寫",
-      "statusKey": "frozen",
+      "status": "暫停開發・GAS 操作卡頓",
+      "statusKey": "paused",
       "tags": [
         "GAS",
         "資料自有",
@@ -610,16 +597,16 @@
       ],
       "verification": {
         "level": "repo-checked",
-        "levelLabel": "repo 已確認・凍結",
+        "levelLabel": "repo 已確認",
         "date": "2026-10-26",
-        "note": "repo 唯讀確認；功能完成、站主主動凍結成作品，凍結原因見本卡下方欄位。"
+        "note": "當時經 repo 唯讀確認，個人版與學校網域版功能已完成。"
       },
       "zone": "frozen"
     },
     {
       "approach": "2D 像素橫向 MMORPG 教學原型（Phaser）：移動／跳躍／攻擊／技能、第一章「霧港試煉」任務線、多人 WebSocket 同步、背包／裝備／商店／金幣／升級、Google 登入雛形與訪客存檔、SQLite 持久化與備份還原，以及教師管理面板（線上玩家、聊天紀錄、公告、靜音、踢出、備份、測試回饋 CSV 匯出）。",
       "audience": "學生（試玩）／教師（管理）",
-      "freezeReason": "教學原型在 Beta v0.1 完成後暫停，狀態為原型凍結，未公開部署。",
+      "displayNote": "教學原型曾在 Beta v0.1 完成後暫停，目前已重啟開發。",
       "id": "penglai-online",
       "links": [
         {
@@ -631,8 +618,8 @@
       "problem": "想給學生一個可以多人一起玩、老師能控場與收集回饋的教學遊戲世界。",
       "related": [],
       "result": "Beta v0.1 完成（repo 55 個 commits），目標是讓第一章可以給學生試玩。",
-      "status": "Beta 原型・目前凍結（未公開部署，不要給任何遊玩連結）",
-      "statusKey": "frozen",
+      "status": "重啟開發中・未公開部署",
+      "statusKey": "development",
       "tags": [
         "MMORPG",
         "教學原型",
@@ -640,9 +627,9 @@
       ],
       "verification": {
         "level": "repo-checked",
-        "levelLabel": "repo 已確認・凍結",
+        "levelLabel": "repo 已確認",
         "date": "2026-10-26",
-        "note": "repo 確認（55 commits、Beta v0.1）；未公開部署，不提供遊玩連結。"
+        "note": "當時經 repo 確認，Beta v0.1 已完成，累計 55 次提交。"
       },
       "zone": "frozen"
     }
@@ -684,28 +671,6 @@
     {
       "from": "english-1000-words",
       "id": "c4",
-      "label": "英文家族",
-      "status": "linked",
-      "statusLabel": "已串接",
-      "style": "solid",
-      "to": "english-ww7",
-      "type": "family",
-      "typeLabel": "同家族"
-    },
-    {
-      "from": "english-ww7",
-      "id": "c5",
-      "label": "英文家族",
-      "status": "linked",
-      "statusLabel": "已串接",
-      "style": "solid",
-      "to": "english-ww8",
-      "type": "family",
-      "typeLabel": "同家族"
-    },
-    {
-      "from": "english-ww8",
-      "id": "c6",
       "label": "英文家族",
       "status": "linked",
       "statusLabel": "已串接",
@@ -778,10 +743,16 @@
       "meaning": "已上線，但有待驗收、尚未分發或公開層限制等註記，詳見該作品的驗證欄位。"
     },
     {
-      "key": "frozen",
-      "symbol": "❄",
-      "label": "凍結成作品",
-      "meaning": "站主主動凍結、不再開發，是投入產出比判斷，不是失敗或爛尾。"
+      "key": "development",
+      "symbol": "↻",
+      "label": "重啟開發中",
+      "meaning": "已恢復開發，現階段以原型進度為主。"
+    },
+    {
+      "key": "paused",
+      "symbol": "Ⅱ",
+      "label": "暫停開發",
+      "meaning": "目前暫停開發，保留既有功能與開發紀錄。"
     }
   ],
   "excluded": [
@@ -878,7 +849,7 @@
       "approach": "做法",
       "result": "成果",
       "note": "說明　",
-      "freeze": "凍結原因　",
+      "freeze": "暫停原因　",
       "subzonesTitle": "站內五小區，共 {n} 個子頁",
       "subzoneItem": "{name}（{n}）",
       "relation": "關聯：",
@@ -892,7 +863,8 @@
     "status": {
       "live": "上線中",
       "noted": "狀態有註記",
-      "frozen": "凍結",
+      "development": "重啟開發",
+      "paused": "暫停開發",
       "nodeLabel": "{num}. {name}（{kind}：{status}）"
     },
     "map": {
@@ -946,11 +918,6 @@
       "remove": "，計 1 件"
     },
     {
-      "id": "english-ww7",
-      "field": "result",
-      "remove": "原始子頁連結曾有 404，展示連結一律用站首頁，不要猜子頁網址。"
-    },
-    {
       "id": "xikou-kart",
       "field": "result",
       "remove": "，展示時照實標註，不要寫成全部驗收完成"
@@ -994,16 +961,6 @@
       "id": "ai-workbench",
       "field": "result",
       "remove": "，展示時不要寫成已完成"
-    },
-    {
-      "id": "penglai-online",
-      "field": "status",
-      "remove": "，不要給任何遊玩連結"
-    },
-    {
-      "id": "zone:frozen",
-      "field": "note",
-      "remove": "，呈現語氣保持中性"
     },
     {
       "id": "english-speaking-coach",

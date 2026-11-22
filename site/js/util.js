@@ -92,6 +92,8 @@ export function statusKind(w) {
 const ICON_PATHS = {
   '✓': [['path', { d: 'M3 8.5 L6.5 12 L13 4.5', class: 'si-stroke' }]],
   '◐': [['circle', { cx: 8, cy: 8, r: 5.6, class: 'si-stroke' }], ['path', { d: 'M8 2.4 A5.6 5.6 0 0 1 8 13.6 Z', class: 'si-fill' }]],
+  '↻': [['path', { d: 'M13 6 A5.4 5.4 0 1 0 13 10 M13 2.5 V6 H9.5', class: 'si-stroke' }]],
+  'Ⅱ': [['path', { d: 'M5.5 3.5 V12.5 M10.5 3.5 V12.5', class: 'si-stroke' }]],
   '❄': [['path', { d: 'M8 1.8 V14.2 M2.6 4.9 L13.4 11.1 M2.6 11.1 L13.4 4.9 M6.2 2.8 L8 4.4 L9.8 2.8 M6.2 13.2 L8 11.6 L9.8 13.2', class: 'si-stroke' }]]
 };
 function iconParts(kind) {

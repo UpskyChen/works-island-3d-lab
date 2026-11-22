@@ -3,7 +3,7 @@
   position: absolute; left: -24px; top: -24px; /* 和 scene3d.js 的 PAD 相同：四周多畫一點，視差平移時不露底 */
   display: block; pointer-events: none;
 }
-.stage.has-3d { background: #0e5a7d; }
+.stage.has-3d { background: #52aebc; }
 .has-3d .island-map { position: relative; } /* 疊在畫布上面（畫布是 absolute，否則會蓋住 SVG） */
 .stage.has-3d .sea-fx { display: none; } /* 水波與小船改在 3D 場景裡 */
 
@@ -19,13 +19,13 @@
 .lab-note { margin-top: 6px; font-size: .82rem; letter-spacing: .04em; }
 
 @media (prefers-color-scheme: dark) {
-  .stage.has-3d { background: #062638; }
+  .stage.has-3d { background: #438f9f; }
   .has-3d .island .cell-tint { fill: #000; fill-opacity: .16; stroke: #fff; stroke-opacity: .25; }
   .has-3d .island .cell-lot { fill: #000; fill-opacity: .14; stroke: #fff; stroke-opacity: .35; }
 }
 
 /* 地圖還在等 3D 模組（最多數秒，見 main.js 的 MAX_3D_WAIT_MS）：先藏起地圖，顯示載入圈；頁首、面板、清單照常可用 */
-.stage.is-pending { background: #0e5a7d; }
+.stage.is-pending { background: #52aebc; }
 .stage.is-pending .sea-fx, .stage.is-pending .map, .stage.is-pending .sky-fx { visibility: hidden; }
 .stage.is-pending .toolbar { opacity: .5; pointer-events: none; }
 .stage.is-pending::after {
@@ -34,5 +34,5 @@
   animation: pending-spin .9s linear infinite;
 }
 @keyframes pending-spin { to { transform: rotate(360deg); } }
-@media (prefers-color-scheme: dark) { .stage.is-pending { background: #062638; } }
+@media (prefers-color-scheme: dark) { .stage.is-pending { background: #438f9f; } }
 @media (prefers-reduced-motion: reduce) { .stage.is-pending::after { animation: none; border-top-color: rgba(255, 255, 255, .6); } }

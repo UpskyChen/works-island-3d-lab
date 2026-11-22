@@ -256,27 +256,41 @@ export function createMap(stage, host, opts) {
     const P0 = isl.abs;
     const xs = P0.map((p) => p[0]);
     const ys = P0.map((p) => p[1]);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const back = Math.min(...ys);
+    const front = Math.max(...ys);
     const stepPx = names ? 12 : 8;
     const cand = [];
-    for (let y = Math.min(...ys); y <= Math.max(...ys); y += stepPx) {
-      for (let x = Math.min(...xs); x <= Math.max(...xs); x += stepPx) cand.push([x, y]);
+    for (let y = back; y <= front; y += stepPx) {
+      for (let x = left; x <= right; x += stepPx) cand.push([x, y]);
     }
     const R = rng('scenery:' + isl.zone.id + ':' + layout.key);
     cand.forEach((c) => { c.push(R()); });
     cand.sort((a, b) => a[2] - b[2]);
+    // 地標可指定島上的相對位置與佔用範圍，換作品後仍會重新找合適的空位。
+    const anchor = conf.landmarkAnchor;
+    const distance = ([x, y]) => Math.hypot(x - left - anchor[0] * (right - left), y - back - anchor[1] * (front - back));
+    const landmarkCandidates = anchor ? cand.slice().sort((a, b) => distance(a) - distance(b)) : cand;
     const placed = [];
     for (let k = 0; k < limit; k++) {
       const big = want[k].startsWith('l-');
       const size = (big ? 58 : 34) * (names ? 1 : 0.6);
-      const spot = cand.find(([x, y]) => {
-        const box = { x: x - size / 2, y: y - size * 0.92, w: size, h: size * 0.95 };
+      const bounds = big && conf.landmarkBounds;
+      const boxAt = (x, y) => {
+        const [width, behind, ahead] = bounds || [1, 0.92, 0.03];
+        return { x: x - size * width / 2, y: y - size * behind, w: size * width, h: size * (behind + ahead) };
+      };
+      const spot = (big ? landmarkCandidates : cand).find(([x, y]) => {
+        const box = boxAt(x, y);
         const inset = names ? 10 : 6;
         if (![[box.x - inset, y], [box.x + box.w + inset, y], [x, box.y], [box.x, y - size * 0.4], [box.x + box.w, y - size * 0.4]].every(([px, py]) => pointInPoly(px, py, P0))) return false;
-        if (!pointInPoly(x, y + inset, P0)) return false;
+        if (!pointInPoly(x, y + Math.max(inset, box.y + box.h - y), P0)) return false;
         if (busy.some((b) => hit(box, b))) return false;
         return placed.every((p) => Math.hypot(p.x - x, p.y - y) > (size + p.size) * 0.55);
       });
       if (!spot) continue;
+      if (bounds) busy.push(boxAt(spot[0], spot[1]));
       placed.push({ x: spot[0], y: spot[1], size });
       out.push({ node: propsDoc ? placeProp(propsDoc, want[k], size, isl.zone.id) : null, name: want[k], size, x: spot[0], y: spot[1] });
     }
@@ -377,7 +391,7 @@ export function createMap(stage, host, opts) {
     if (maxK) k = Math.min(k, maxK);
     return { k, vx: rect.x + rect.w / 2 - (S.x + S.w / 2) / k, vy: rect.y + rect.h / 2 - (S.y + S.h / 2) / k };
   }
-  const kPano = () => camFor(panoRect()).k;
+  const kPano = () => camFor(projRect(panoRect(), TILT_PANO)).k;
 
   function clamp(c) {
     const kp = kPano();
@@ -464,11 +478,13 @@ export function createMap(stage, host, opts) {
 
   function fitPanorama(animate = true) {
     if (!layout) return;
+    stage.classList.add('is-panorama');
     target = { type: 'pano' };
     tweenTo(camFor(projRect(panoRect(), TILT_PANO)), TILT_PANO, animate);
   }
   function focusRect(rect, animate = true) {
     if (!layout) return;
+    stage.classList.remove('is-panorama');
     target = { type: 'rect', rect };
     tweenTo(camFor(projRect(rect, TILT_FOCUS), kPano() * 3.2), TILT_FOCUS, animate);
   }

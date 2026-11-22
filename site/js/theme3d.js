@@ -3,18 +3,18 @@
 
 const LIGHT = {
   zones: {
-    campus: { top: '#f69a48', cliff: '#b95f22' },
-    subjects: { top: '#4cbb77', cliff: '#27784a' },
-    games: { top: '#a678f5', cliff: '#6a3fc0' },
-    tools: { top: '#3fa9e8', cliff: '#1f6fa8' },
+    campus: { top: '#f69a48', cliff: '#ce8b51' },
+    subjects: { top: '#a8c790', cliff: '#66936a' },
+    games: { top: '#a678f5', cliff: '#9376bf' },
+    tools: { top: '#3fa9e8', cliff: '#588fb4' },
     frozen: { top: '#bcd8ef', cliff: '#7498bb' }
   },
   fallbackZone: { top: '#9cc58a', cliff: '#5f8a4f' }, // 資料檔日後新增分區、這裡還沒配色時
   islet: { top: '#86c96a', cliff: '#4f8a43' },
-  sea: { deep: '#0e5a7d', shallow: '#17a2b8', foam: '#e9fbff', glint: 0.12, shadow: 0.34 },
+  sea: { deep: '#52aebc', shallow: '#91d9d4', foam: '#e9fbff', glint: 0.12, shadow: 0.22 },
   beach: '#f6e2ae',
   rock: '#8c979d',
-  sun: { color: '#ffd8a6', intensity: 2.7, dir: [-0.42, 0.82, 0.42] },
+  sun: { color: '#fff1db', intensity: 2.7, dir: [-0.42, 0.82, 0.42] },
   hemi: { sky: '#fff2da', ground: '#2a8aa0', intensity: 1.15 },
   cloudShadow: { color: '#06263a', opacity: 0.13 },
   dim: 1 // 島與景物顏色的整體亮度
@@ -23,12 +23,12 @@ const LIGHT = {
 // 深色模式：不刺眼的「傍晚」版本。主色降亮度、保留色相；海面更深；陽光變弱、偏暖
 const DARK = {
   ...LIGHT,
-  sea: { deep: '#062638', shallow: '#0c5f70', foam: '#9fd6e2', glint: 0.07, shadow: 0.3 },
-  beach: '#a8956a',
-  sun: { color: '#ffc58e', intensity: 1.7, dir: [-0.42, 0.82, 0.42] },
-  hemi: { sky: '#9fb3d1', ground: '#0a3a48', intensity: 0.85 },
+  sea: { deep: '#438f9f', shallow: '#80c8c6', foam: '#9fd6e2', glint: 0.07, shadow: 0.22 },
+  beach: '#dec793',
+  sun: { color: '#ffe7c4', intensity: 2.3, dir: [-0.42, 0.82, 0.42] },
+  hemi: { sky: '#9fb3d1', ground: '#58999c', intensity: 1.18 },
   cloudShadow: { color: '#000000', opacity: 0.12 },
-  dim: 0.7
+  dim: 0.95
 };
 
 const darkQuery = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
