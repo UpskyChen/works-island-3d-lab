@@ -1,4 +1,4 @@
-// 3D 視覺實驗版的地圖本體（Three.js）：五座島的立體地塊（崖面厚度、岸線、投影）、深海與微光波紋、
+// 3D 視覺實驗版的地圖本體（Three.js）：島嶼的立體地塊（崖面厚度、岸線、投影）、深海與微光波紋、
 // 沙洲／礁石／小浮島、木造步道、樹木與地標、一艘輕晃的小船、緩慢飄移的雲影。
 // 全部用幾何基元與 Canvas 程序紋理拼出來，不下載任何模型、圖片或音效檔。
 //
@@ -120,7 +120,7 @@ export function createScene3D() {
     const outlines = [];
     const zoneGroups = [];
 
-    // 五座島：依中心 y 由後往前（開場浮出的順序和 2.5D 版相同）
+    // 島嶼依中心 y 由後往前（開場浮出的順序和 2.5D 版相同）
     lay.islands.slice().sort((a, b) => a.cy - b.cy).forEach((isl) => {
       const zc = pal.zones[isl.zone.id] || pal.fallbackZone;
       const P = smoothPoints(isl.pts, { dx: isl.cx, dy: isl.cy, s: isl.s }, 8);

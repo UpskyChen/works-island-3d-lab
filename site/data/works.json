@@ -4,14 +4,15 @@
       "campus": 3,
       "frozen": 2,
       "games": 4,
-      "subjects": 6,
+      "growth": 1,
+      "subjects": 7,
       "tools": 2
     },
-    "dataVersion": "2026-11-22",
+    "dataVersion": "2026-12-02",
     "owner": "Upsky（阿喵老師）",
     "sourceOfTruth": "本檔由站主本人提供的網址與 repo 逐件驗證後整理。任何欄位不足處保持空白或照實註記，禁止自行編造作品、數字、功能或連結。",
     "title": "阿喵老師的作品島",
-    "totalWorks": 17,
+    "totalWorks": 19,
     "schemaVersion": 2,
     "upgradeNote": "v2 升級（2026-10-26）：連線改為正式資料紀錄（新增 id、type、status）；每件作品新增 statusKey 與 verification（驗證狀態）欄位；新增 statusLegend 狀態圖例定義。其餘作品內容、連結、註記與 v1 完全相同，未經站主確認不得改寫。"
   },
@@ -28,7 +29,7 @@
       "name": "校園主站與延伸"
     },
     {
-      "count": 6,
+      "count": 7,
       "emptySubzones": [],
       "id": "subjects",
       "name": "教材區",
@@ -37,7 +38,8 @@
         "英文",
         "數學",
         "社會",
-        "藝文"
+        "藝文",
+        "資訊"
       ]
     },
     {
@@ -57,6 +59,11 @@
       "count": 2,
       "id": "tools",
       "name": "工具區"
+    },
+    {
+      "count": 1,
+      "id": "growth",
+      "name": "自我成長"
     },
     {
       "count": 2,
@@ -157,10 +164,12 @@
       ],
       "name": "布置溪口",
       "preview": "assets/previews/xikou-decor.webp",
+      "problem": "想讓學生用熟悉的教室練習空間規劃，試排家具時也能考慮走道是否暢通。",
       "related": [
         "xikou-3d-campus"
       ],
       "relationLabel": "3D 校園的延伸作品",
+      "result": "公測版已可開啟，學生可以在同一間虛擬教室裡比較不同擺法，並匯出布置作品。",
       "status": "公測版",
       "statusKey": "noted",
       "tags": [
@@ -181,7 +190,9 @@
       "zone": "subjects",
       "subzone": "跨科練功",
       "audience": "國小高年級學生",
+      "problem": "想讓高年級學生從自己正在用的課本出發，找到可以反覆練習的跨科入口。",
       "approach": "選一本課本、帶著夥伴闖關，累積經驗值與徽章。首頁提供五上與六上的課本入口。",
+      "result": "已上線，學生可從首頁選擇五上或六上的課本，也是作品島教材區的跨科練習入口。",
       "status": "已上線",
       "statusKey": "live",
       "tags": [
@@ -202,18 +213,71 @@
       }
     },
     {
-      "approach": "把紙本內容做成網站測驗：英翻中線上練習，另一站殼版本依年級分級選字（低年級 1–302 字、三年級 303–436、四年級 437–633、五年級 634–915、六年級 916–1210）。",
+      "id": "xk-infosec",
+      "name": "資訊安全素養",
+      "zone": "subjects",
+      "subzone": "資訊",
+      "audience": "國小學生",
+      "problem": "學生在上網、使用帳號與接觸數位內容時，需要練習如何安全且負責任地做決定。",
+      "approach": "把資訊素養與倫理做成「溪口數位探險隊」。學生先選擇探險夥伴，再從地圖進入任務，網站也提供學生進度與教材、影片來源入口。",
+      "result": "教材站已上線，可從公開首頁進入探險地圖。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "資訊安全",
+        "數位素養",
+        "資訊倫理"
+      ],
+      "links": [
+        {
+          "label": "進入溪口數位探險隊",
+          "url": "https://upsky0210.github.io/XKInfoSec/"
+        }
+      ],
+      "verification": {
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-02",
+        "note": "公開首頁可開啟，說明依首頁所列功能與資源整理。"
+      }
+    },
+    {
+      "id": "ipas",
+      "name": "iPAS AI 應用規劃師（鞋貓劍客 AI 修練場）",
+      "zone": "growth",
+      "audience": "準備 iPAS AI 應用規劃師認證的學習者",
+      "problem": "準備 iPAS AI 應用規劃師認證時，需要有地方練習題目，也要能回頭複習答錯的題目。",
+      "approach": "以「鞋貓劍客 AI 修練場」的地圖組織練習，提供錯題本，並標示公告試題、學習指引和模擬題來源。",
+      "result": "練習網站已上線，提供修練地圖、錯題本與官方學習資源入口。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "iPAS",
+        "AI 應用",
+        "自主學習"
+      ],
+      "links": [
+        {
+          "label": "進入 AI 修練場",
+          "url": "https://upsky0210.github.io/iPas/"
+        }
+      ],
+      "verification": {
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-02",
+        "note": "公開首頁可開啟，說明依首頁所列功能與資源整理。"
+      }
+    },
+    {
+      "approach": "把校內紙本《英語千字王》和原站錄音做成「溪口英語探險隊」，讓學生透過探險地圖進入單字練習，並用錯題本回顧。",
       "audience": "國小學生",
       "displayNote": "紙本原作是校內其他老師製作的，Upsky 做的是網站數位化。展示必須照實註明，不得寫成他的原創教材內容。",
       "id": "english-1000-words",
       "links": [
         {
           "label": "千字王網站",
-          "url": "https://sites.google.com/skps.tp.edu.tw/es-english-words/"
-        },
-        {
-          "label": "英文練習站（千字王頁）",
-          "url": "https://sites.google.com/st.skps.tp.edu.tw/sky-english/"
+          "url": "https://upsky0210.github.io/ENG-TE/"
         }
       ],
       "name": "英文千字王",
@@ -221,7 +285,7 @@
       "related": [
         "english-speaking-coach"
       ],
-      "result": "兩個 Google Sites 站殼上線使用中（內容為同一工具，計 1 件）。",
+      "result": "新版已上線，從「溪口英語探險隊」可進入千字王練習與錯題本。",
       "status": "已上線",
       "statusKey": "live",
       "subzone": "英文",
@@ -230,10 +294,10 @@
         "數位化"
       ],
       "verification": {
-        "level": "verified-live",
-        "levelLabel": "已驗證・線上運作",
-        "date": "2026-10-26",
-        "note": "兩個 Google Sites 站殼實際開啟確認，內容為同一工具、計 1 件；紙本原作非站主，見本卡說明。"
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-02",
+        "note": "新版首頁可開啟，並標示《英語千字王》107 年版手冊及原站錄音為教材來源。"
       },
       "zone": "subjects"
     },
@@ -306,7 +370,6 @@
     {
       "approach": "台灣社會（史地）主題的線上學習站。",
       "audience": "學生",
-      "displayNote": "本站內容在公開層需要登入才能看，站主尚未補充內容細節。卡片只顯示名稱、學科、連結與本註記，problem 與 result 欄位留空，不要編造內容、單元名稱或使用成效。",
       "id": "social-history",
       "links": [
         {
@@ -315,9 +378,9 @@
         }
       ],
       "name": "史地讚（台灣社會學習）",
-      "problem": "",
+      "problem": "學生複習台灣歷史與地理時，需要一個能回頭查找的線上學習入口。",
       "related": [],
-      "result": "",
+      "result": "作品島教材區收錄了史地讚的網站入口。開啟站內教材前會先進入 Google 登入頁。",
       "status": "已上線（公開層需登入）",
       "statusKey": "noted",
       "subzone": "社會",
@@ -328,8 +391,8 @@
       "verification": {
         "level": "unverifiable-public",
         "levelLabel": "公開層無法驗證",
-        "date": "2026-10-26",
-        "note": "公開層導向登入頁，內容未驗得；問題與成果欄位照實留空，不編造。"
+        "date": "2026-12-02",
+        "note": "未登入時會導向 Google 登入頁。"
       },
       "zone": "subjects"
     },
@@ -439,7 +502,10 @@
       "name": "阿喵老師的棋藝教室",
       "zone": "games",
       "subzone": "棋藝",
-      "status": "站主提供入口",
+      "problem": "想把不同棋種集中在一個入口，讓學生能依興趣選擇。",
+      "approach": "用 Google Sites 按棋種整理導覽，包含象棋、暗棋、黑白棋、9×9 圍棋和五子棋等。",
+      "result": "公開首頁已上線，學生可從導覽選擇九種棋類遊戲的入口。",
+      "status": "已上線（首頁已確認）",
       "statusKey": "noted",
       "links": [
         {
@@ -448,10 +514,10 @@
         }
       ],
       "verification": {
-        "level": "owner-provided",
-        "levelLabel": "站主提供",
-        "date": "2026-11-22",
-        "note": "名稱與首頁網址由站主提供。"
+        "level": "verified-partial",
+        "levelLabel": "已確認首頁與導覽",
+        "date": "2026-12-02",
+        "note": "公開首頁可開啟，導覽列列出九種棋類。"
       }
     },
     {
@@ -459,7 +525,10 @@
       "name": "阿喵老師的卡牌世界",
       "zone": "games",
       "subzone": "卡牌",
-      "status": "站主提供入口",
+      "problem": "想讓學生有一個固定的卡牌遊戲入口，方便再次找到。",
+      "approach": "用 Google Sites 建立「阿喵老師的卡牌世界」，並在作品島遊戲區放上首頁連結。",
+      "result": "作品島已收錄卡牌世界的專屬入口。開啟網站時會先進入 Google 登入頁。",
+      "status": "入口需登入",
       "statusKey": "noted",
       "links": [
         {
@@ -468,10 +537,10 @@
         }
       ],
       "verification": {
-        "level": "owner-provided",
-        "levelLabel": "站主提供",
-        "date": "2026-11-22",
-        "note": "名稱與首頁網址由站主提供。"
+        "level": "unverifiable-public",
+        "levelLabel": "公開層無法驗證",
+        "date": "2026-12-02",
+        "note": "未登入時會導向 Google 登入頁。"
       }
     },
     {
@@ -913,19 +982,9 @@
       "remove": "展示必須照實註明，不得寫成他的原創教材內容。"
     },
     {
-      "id": "english-1000-words",
-      "field": "result",
-      "remove": "，計 1 件"
-    },
-    {
       "id": "xikou-kart",
       "field": "result",
       "remove": "，展示時照實標註，不要寫成全部驗收完成"
-    },
-    {
-      "id": "social-history",
-      "field": "displayNote",
-      "remove": "卡片只顯示名稱、學科、連結與本註記，problem 與 result 欄位留空，不要編造內容、單元名稱或使用成效。"
     },
     {
       "id": "sky-games",

@@ -1,5 +1,5 @@
 // 3D 場景的配色與渲染參數（只影響畫面，不含任何作品內容；works.json 與 layout.json 都不需要改）。
-// 五區主題色依《3D 視覺實驗》概念稿色票：頂面是主色，崖面是同色系的深色。凍結區維持冷色。
+// 各區頂面是主色，崖面是同色系的深色。
 
 const LIGHT = {
   zones: {
@@ -7,7 +7,8 @@ const LIGHT = {
     subjects: { top: '#a8c790', cliff: '#66936a' },
     games: { top: '#a678f5', cliff: '#9376bf' },
     tools: { top: '#3fa9e8', cliff: '#588fb4' },
-    frozen: { top: '#bcd8ef', cliff: '#7498bb' }
+    frozen: { top: '#bcd8ef', cliff: '#7498bb' },
+    growth: { top: '#f5afc8', cliff: '#b97696' }
   },
   fallbackZone: { top: '#9cc58a', cliff: '#5f8a4f' }, // 資料檔日後新增分區、這裡還沒配色時
   islet: { top: '#86c96a', cliff: '#4f8a43' },

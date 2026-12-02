@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { prepare } from '../site/js/data-loader.js';
-import { computeLayout, packZone, METRICS } from '../site/js/layout.js';
+import { capWidth, computeLayout, packZone, METRICS } from '../site/js/layout.js';
 import { rng, genOutline, genBlob, separate, absPts, pointInPoly, closest } from '../site/js/terrain.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,20 +26,20 @@ const PLANS = {
   wide: {
     minWidth: 1000, nodes: 'names', margin: 34, gap: 46, squeezeX: 1, squeezeY: 1,
     width: (n, sub) => (sub ? 540 : 170 + n * 30), jitter: 50,
-    anchors: { campus: [240, 210], subjects: [800, 240], tools: [200, 640], games: [600, 700], frozen: [1000, 640] },
-    walkways: [['campus', 'subjects'], ['subjects', 'frozen'], ['frozen', 'games'], ['games', 'tools'], ['tools', 'campus']]
+    anchors: { campus: [240, 210], subjects: [800, 240], tools: [200, 640], games: [600, 700], frozen: [1000, 640], growth: [1170, 220] },
+    walkways: [['campus', 'subjects'], ['subjects', 'frozen'], ['frozen', 'games'], ['games', 'tools'], ['tools', 'campus'], ['growth', 'frozen']]
   },
   medium: {
     minWidth: 600, nodes: 'names', margin: 28, gap: 40, squeezeX: 1, squeezeY: 0.5,
     width: (n, sub) => (sub ? 520 : 160 + n * 25), jitter: 40,
-    anchors: { subjects: [400, 200], campus: [190, 560], tools: [610, 560], games: [200, 880], frozen: [600, 880] },
-    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects']]
+    anchors: { subjects: [400, 200], campus: [190, 560], tools: [610, 560], games: [200, 880], frozen: [600, 880], growth: [400, 1160] },
+    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['growth', 'frozen']]
   },
   narrow: {
     minWidth: 0, nodes: 'numbers', margin: 14, gap: 22, squeezeX: 1, squeezeY: 0.15,
     width: (n, sub) => (sub ? 330 : 110 + n * 14), jitter: 24,
-    anchors: { subjects: [210, 170], campus: [110, 430], tools: [310, 430], games: [110, 640], frozen: [310, 640] },
-    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects']]
+    anchors: { subjects: [210, 170], campus: [110, 430], tools: [310, 430], games: [110, 640], frozen: [310, 640], growth: [210, 820] },
+    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['growth', 'frozen']]
   }
 };
 const CELL_ORDER = (old.layouts && old.layouts.wide && old.layouts.wide.cellOrder) || {};
@@ -50,7 +50,9 @@ function planLayout(key, P) {
   const islands = model.zones.map((zone) => {
     const works = model.worksInZone(zone.id);
     const sub = works.length > 0 && works.every((w) => w.subzone);
-    const contentW = Math.round(P.width(works.length, sub) + (R() - 0.5) * P.jitter);
+    const plannedWidth = Math.round(P.width(works.length, sub) + (R() - 0.5) * P.jitter);
+    const minWidth = Math.max(0, ...works.map((work) => capWidth(work, P.nodes))) + (sub ? 2 * m.cellPad : 0);
+    const contentW = Math.max(plannedWidth, minWidth);
     const { h } = packZone(model, zone, contentW, m, P.nodes, CELL_ORDER[zone.id]);
     const pts = genOutline({ w: contentW, h, pad: m.pad * 1.25, seed: seed + ':' + key + ':' + zone.id, bays: 1 + Math.floor(R() * 2), capes: 1 + Math.floor(R() * 2) });
     const [ax, ay] = P.anchors[zone.id] || [R() * 800, R() * 800];
