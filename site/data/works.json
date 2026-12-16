@@ -2,11 +2,11 @@
   "meta": {
     "countsByZone": {
       "campus": 3,
-      "frozen": 2,
+      "frozen": 3,
       "games": 6,
       "guides": 2,
       "subjects": 7,
-      "tools": 3
+      "tools": 2
     },
     "dataVersion": "2026-12-16",
     "owner": "Upsky（阿喵老師）",
@@ -61,12 +61,12 @@
       ]
     },
     {
-      "count": 3,
+      "count": 2,
       "id": "tools",
       "name": "工具與自學"
     },
     {
-      "count": 2,
+      "count": 3,
       "id": "frozen",
       "name": "創作典藏館",
       "note": "保留作品的原型與開發歷程。各件作品目前的進度請見作品卡。"
@@ -773,7 +773,7 @@
         "date": "2026-10-26",
         "note": "repo 確認為 v0.1.1；升級為 Notion 儀表板的 patch 準備中、尚未交付，不得寫成已完成。"
       },
-      "zone": "tools"
+      "zone": "frozen"
     },
     {
       "approach": "以 Google Apps Script 自建，資料存在使用者自己的 Google Drive；學校網域版可由管理員直接部署給全校老師。與 Claude 合作兩個多月完成個人版與學校版。",

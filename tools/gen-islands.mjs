@@ -20,29 +20,50 @@ const model = prepare(JSON.parse(readFileSync(worksPath, 'utf8')));
 const old = JSON.parse(readFileSync(layoutPath, 'utf8'));
 const seed = process.argv[2] || old.seed || 'works-island-v3';
 
-// 三種版面的基本設定。anchor 是各島的大致方位（之後會往中間收攏再推開到間距 gap）；
-// contentW 依作品件數決定內容寬度（件數多的島比較大），jitter 讓同件數的島大小也略有不同。
+// 三種版面的基本設定（方案 B「一條航線逛到底」）。
+// route 是逛的順序，三種螢幕都一樣；步道沿著 route 串成一條，不交叉。
+// anchors 是各島的大致方位：桌機由左到右上下起伏，平板與手機左右交錯往下走。
+// 島的大小：內容框（含留白）的面積 ≈ area ×（作品數＋1），每件作品分到的地差不多大；
+// aspect 是島的寬高比範圍，避免細長條。squeeze 是往群島中心收攏的力道，小一點才保得住航線形狀。
+const ROUTE = ['campus', 'subjects', 'guides', 'games', 'tools', 'frozen'];
+const routeWalkways = () => ROUTE.slice(1).map((id, i) => [ROUTE[i], id]);
 const PLANS = {
   wide: {
-    minWidth: 1000, nodes: 'names', margin: 34, gap: 46, squeezeX: 1, squeezeY: 1,
-    width: (n, sub) => (sub ? 540 : 170 + n * 30), jitter: 50,
-    anchors: { campus: [240, 210], subjects: [800, 240], tools: [200, 640], games: [600, 700], frozen: [1000, 640], guides: [1170, 220] },
-    walkways: [['campus', 'subjects'], ['subjects', 'frozen'], ['frozen', 'games'], ['games', 'tools'], ['tools', 'campus'], ['guides', 'frozen']]
+    minWidth: 1000, nodes: 'names', margin: 34, gap: 52, squeezeX: 0.3, squeezeY: 0.3,
+    area: 21000, aspect: [1.15, 1.9],
+    anchors: { campus: [80, 250], subjects: [330, 560], guides: [580, 250], games: [810, 570], tools: [1040, 260], frozen: [1240, 560] },
+    walkways: routeWalkways()
   },
   medium: {
-    minWidth: 600, nodes: 'names', margin: 28, gap: 40, squeezeX: 1, squeezeY: 0.5,
-    width: (n, sub) => (sub ? 520 : 160 + n * 25), jitter: 40,
-    anchors: { subjects: [400, 200], campus: [190, 560], tools: [610, 560], games: [200, 880], frozen: [600, 880], guides: [400, 1160] },
-    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['guides', 'frozen']]
+    minWidth: 600, nodes: 'names', margin: 28, gap: 44, squeezeX: 0.25, squeezeY: 0.35,
+    area: 18000, aspect: [1.1, 1.7],
+    anchors: { campus: [150, 150], subjects: [470, 380], guides: [140, 620], games: [460, 860], tools: [150, 1100], frozen: [470, 1320] },
+    walkways: routeWalkways()
   },
   narrow: {
-    minWidth: 0, nodes: 'numbers', margin: 14, gap: 22, squeezeX: 1, squeezeY: 0.15,
-    width: (n, sub) => (sub ? 330 : 110 + n * 14), jitter: 24,
-    anchors: { subjects: [210, 170], campus: [110, 430], tools: [310, 430], games: [110, 640], frozen: [310, 640], guides: [210, 820] },
-    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['guides', 'frozen']]
+    minWidth: 0, nodes: 'numbers', margin: 14, gap: 26, squeezeX: 0.2, squeezeY: 0.35,
+    area: 6200, aspect: [1.05, 1.6],
+    anchors: { campus: [110, 120], subjects: [290, 300], guides: [105, 480], games: [290, 660], tools: [105, 840], frozen: [290, 1010] },
+    walkways: routeWalkways()
   }
 };
 const CELL_ORDER = (old.layouts && old.layouts.wide && old.layouts.wide.cellOrder) || {};
+
+// 依作品數找內容寬度：讓「內容框＋留白」的面積最接近 area ×（作品數＋1），寬高比落在 aspect 範圍內
+function fitWidth(zone, n, minWidth, m, P) {
+  const target = P.area * (n + 1);
+  const pad = m.pad * 1.25;
+  let best = null;
+  for (let w = Math.max(minWidth, 60); w <= minWidth + 900; w += 4) {
+    const { h } = packZone(model, zone, w, m, P.nodes, CELL_ORDER[zone.id]);
+    const bw = w + pad * 2;
+    const bh = h + pad * 2;
+    const ar = bw / bh;
+    const score = Math.abs(Math.log((bw * bh) / target)) + 0.8 * Math.max(0, ar - P.aspect[1], P.aspect[0] - ar);
+    if (!best || score < best.score) best = { w, score };
+  }
+  return best.w;
+}
 
 function planLayout(key, P) {
   const m = METRICS[P.nodes];
@@ -50,9 +71,8 @@ function planLayout(key, P) {
   const islands = model.zones.map((zone) => {
     const works = model.worksInZone(zone.id);
     const sub = works.length > 0 && works.every((w) => w.subzone);
-    const plannedWidth = Math.round(P.width(works.length, sub) + (R() - 0.5) * P.jitter);
     const minWidth = Math.max(0, ...works.map((work) => capWidth(work, P.nodes))) + (sub ? 2 * m.cellPad : 0);
-    const contentW = Math.max(plannedWidth, minWidth);
+    const contentW = fitWidth(zone, works.length, minWidth, m, P);
     const { h } = packZone(model, zone, contentW, m, P.nodes, CELL_ORDER[zone.id]);
     const pts = genOutline({ w: contentW, h, pad: m.pad * 1.25, seed: seed + ':' + key + ':' + zone.id, bays: 1 + Math.floor(R() * 2), capes: 1 + Math.floor(R() * 2) });
     const [ax, ay] = P.anchors[zone.id] || [R() * 800, R() * 800];

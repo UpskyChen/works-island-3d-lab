@@ -2,16 +2,18 @@
 // 各區頂面是主色，崖面是同色系的深色。
 
 const LIGHT = {
+  // 方案 B「日出航線」：沿著逛的順序（校園 → 闖關 → 圖解 → 遊戲 → 工具 → 典藏）由暖到綠，
+  // 典藏館用漂流木暖灰；六色都避開海水的青藍色相，島不會融進海裡
   zones: {
-    campus: { top: '#f69a48', cliff: '#ce8b51' },
-    subjects: { top: '#a8c790', cliff: '#66936a' },
-    games: { top: '#a678f5', cliff: '#9376bf' },
-    tools: { top: '#3fa9e8', cliff: '#588fb4' },
-    frozen: { top: '#bcd8ef', cliff: '#7498bb' },
-    guides: { top: '#f5afc8', cliff: '#b97696' }
+    campus: { top: '#ee7f5f', cliff: '#c05030' },
+    subjects: { top: '#f3a953', cliff: '#bc7b2f' },
+    guides: { top: '#efcb5e', cliff: '#c09c30' },
+    games: { top: '#a8cf6a', cliff: '#7eaa37' },
+    tools: { top: '#6cc08f', cliff: '#419765' },
+    frozen: { top: '#c8beb0', cliff: '#9d8b72' }
   },
   fallbackZone: { top: '#9cc58a', cliff: '#5f8a4f' }, // 資料檔日後新增分區、這裡還沒配色時
-  islet: { top: '#86c96a', cliff: '#4f8a43' },
+  islet: { top: '#b5c48f', cliff: '#8aa054' }, // 小浮島改成淡橄欖色，不跟綠色的島搶
   sea: { deep: '#52aebc', shallow: '#91d9d4', foam: '#e9fbff', glint: 0.12, shadow: 0.22 },
   beach: '#f6e2ae',
   rock: '#8c979d',
