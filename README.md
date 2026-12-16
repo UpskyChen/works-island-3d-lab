@@ -114,8 +114,8 @@
    |---|---|---|
    | `id` | ✓ | 小寫英文、數字與減號，不可和其他作品重複，例如 `"new-tool"`；也是網址 `#new-tool` |
    | `name` | ✓ | 作品名稱 |
-   | `zone` | ✓ | 分區：`campus`（校園）、`subjects`（教材）、`games`（遊戲）、`tools`（工具）、`frozen`（創作典藏館） |
-   | `subzone` | 教材區必填 | 學科，例如 `"國語"`。若放進原本的空子區（國語、自然），要先把該子區從那一區的 `emptySubzones` 拿掉 |
+   | `zone` | ✓ | 分區：`campus`（溪口校園）、`subjects`（闖關練習）、`guides`（圖解教室）、`games`（遊戲區）、`tools`（工具與自學）、`frozen`（創作典藏館） |
+   | `subzone` | 闖關練習區必填 | 學科，例如 `"國語"`。若放進原本的空子區（國語、自然），要先把該子區從那一區的 `emptySubzones` 拿掉 |
    | `status` | ✓ | 卡片上的狀態標籤全文，照原文顯示 |
    | `statusKey` | ✓ | `live`（已上線）、`noted`（已上線・附註記）、`development`（重啟開發中）、`paused`（暫停開發）；可用的值定義在 `statusLegend` |
    | `verification` | ✓ | 詳情卡的「驗證」列：`levelLabel`（驗證等級）、`date`、`note`（說明），照原文顯示；`level` 是英文代號 |
@@ -215,9 +215,9 @@ python3 -m http.server 8000
 - 三種螢幕寬度各有一套：`wide`（1000px 以上）、`medium`（600px 以上）、`narrow`（手機，節點只顯示編號）。
 - `islands`：每座島的中心 `cx`、`cy`，內容寬度 `contentW`，以及輪廓座標 `pts`（以島中心為原點的 `[x, y]`）。輪廓由 `tools/gen-islands.mjs` 以固定種子（`seed`）產生後寫進來，每次載入形狀都一樣，不會隨機變動。島的大小依作品件數決定。
 - `decor`：沙洲、礁石、小浮島，跟著所屬的島擺放。
-- 教材區的學習聚落由 `scenery.subjects.landmark` 選用。可調 `landmarkAnchor` 指定地標在島嶼外框內的相對位置（左上為 `[0, 0]`），以及 `landmarkBounds` 為模型預留位置（寬度、向後與向前的距離，以地標大小為單位）。作品資料改動時，場景會在島上重新找可用空位。
+- 闖關練習區（代號 `subjects`）的學習聚落由 `scenery.subjects.landmark` 選用。可調 `landmarkAnchor` 指定地標在島嶼外框內的相對位置（左上為 `[0, 0]`），以及 `landmarkBounds` 為模型預留位置（寬度、向後與向前的距離，以地標大小為單位）。作品資料改動時，場景會在島上重新找可用空位。
 - `walkways`：島與島之間的步道。`kind` 是 `arch`（拱橋）或 `deck`（棧道），`rise` 是拱起高度，`bend` 是彎曲程度。步道只是裝飾（中性木色）；作品之間真正的關聯是 `works.json` 的 `connections`，畫成彩色弧線，圖例分開標示。
-- `cellOrder`：教材區子區的排列順序。`props`、`subzoneProps`、`scenery`：標題列小插畫、子區小插畫、島上景物與地標（程式會自動避開節點與文字）。`art`：插圖資產槽（見下一節）。
+- `cellOrder`：闖關練習區子區的排列順序。`props`、`subzoneProps`、`scenery`：標題列小插畫、子區小插畫、島上景物與地標（程式會自動避開節點與文字）。`art`：插圖資產槽（見下一節）。
 - **新增作品不用動這個檔案**：島放不下時，網站會自動等比例放大那座島，並和鄰島推開。
 - 想換一組島嶼形狀（例如新增分區後）：在電腦上執行 `node tools/gen-islands.mjs 新的種子文字`，會重新產生三種寬度的輪廓並寫回 `layout.json`。
 
@@ -261,7 +261,7 @@ python3 -m http.server 8000
 
 **2. 資料檔原文**（以較小字顯示在提示句下方，原樣不改）
 
-- 點選分區、逛完一區時：該分區的 `name`，例如「教材區」。
+- 點選分區、逛完一區時：該分區的 `name`，例如「闖關練習」。
 - 點選作品、導覽中：該作品的 `status`，例如「已上線（桌機已測，iPad 實機待驗收）」。
 
 小貓不會說出任何資料檔沒有的作品描述、成效或評價。
