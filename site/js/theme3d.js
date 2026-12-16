@@ -8,7 +8,7 @@ const LIGHT = {
     games: { top: '#a678f5', cliff: '#9376bf' },
     tools: { top: '#3fa9e8', cliff: '#588fb4' },
     frozen: { top: '#bcd8ef', cliff: '#7498bb' },
-    growth: { top: '#f5afc8', cliff: '#b97696' }
+    guides: { top: '#f5afc8', cliff: '#b97696' }
   },
   fallbackZone: { top: '#9cc58a', cliff: '#5f8a4f' }, // 資料檔日後新增分區、這裡還沒配色時
   islet: { top: '#86c96a', cliff: '#4f8a43' },

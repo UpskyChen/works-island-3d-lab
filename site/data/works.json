@@ -3,16 +3,16 @@
     "countsByZone": {
       "campus": 3,
       "frozen": 2,
-      "games": 4,
-      "growth": 1,
+      "games": 6,
+      "guides": 2,
       "subjects": 7,
-      "tools": 2
+      "tools": 3
     },
-    "dataVersion": "2026-12-04",
+    "dataVersion": "2026-12-16",
     "owner": "Upsky（阿喵老師）",
     "sourceOfTruth": "本檔由站主本人提供的網址與 repo 逐件驗證後整理。任何欄位不足處保持空白或照實註記，禁止自行編造作品、數字、功能或連結。",
     "title": "阿喵老師的作品島",
-    "totalWorks": 19,
+    "totalWorks": 23,
     "schemaVersion": 2,
     "upgradeNote": "v2 升級（2026-10-26）：連線改為正式資料紀錄（新增 id、type、status）；每件作品新增 statusKey 與 verification（驗證狀態）欄位；新增 statusLegend 狀態圖例定義。其餘作品內容、連結、註記與 v1 完全相同，未經站主確認不得改寫。"
   },
@@ -26,13 +26,13 @@
     {
       "count": 3,
       "id": "campus",
-      "name": "校園主站與延伸"
+      "name": "溪口校園"
     },
     {
       "count": 7,
       "emptySubzones": [],
       "id": "subjects",
-      "name": "教材區",
+      "name": "闖關練習",
       "subzones": [
         "跨科練功",
         "英文",
@@ -43,7 +43,12 @@
       ]
     },
     {
-      "count": 4,
+      "count": 2,
+      "id": "guides",
+      "name": "圖解教室"
+    },
+    {
+      "count": 6,
       "id": "games",
       "name": "遊戲區",
       "subzones": [
@@ -56,14 +61,9 @@
       ]
     },
     {
-      "count": 2,
+      "count": 3,
       "id": "tools",
-      "name": "工具區"
-    },
-    {
-      "count": 1,
-      "id": "growth",
-      "name": "自我成長"
+      "name": "工具與自學"
     },
     {
       "count": 2,
@@ -192,7 +192,7 @@
       "audience": "國小高年級學生",
       "problem": "想讓高年級學生從自己正在用的課本出發，找到可以反覆練習的跨科入口。",
       "approach": "選一本課本、帶著夥伴闖關，累積經驗值與徽章。首頁提供五上與六上的課本入口。",
-      "result": "已上線，學生可從首頁選擇五上或六上的課本，也是作品島教材區的跨科練習入口。",
+      "result": "已上線，學生可從首頁選擇五上或六上的課本，也是作品島闖關練習區的跨科練習入口。",
       "status": "已上線",
       "statusKey": "live",
       "tags": [
@@ -242,45 +242,17 @@
       }
     },
     {
-      "id": "ipas",
-      "name": "iPAS AI 應用規劃師（鞋貓劍客 AI 修練場）",
-      "zone": "growth",
-      "audience": "準備 iPAS AI 應用規劃師認證的學習者",
-      "problem": "準備 iPAS AI 應用規劃師認證時，需要有地方練習題目，也要能回頭複習答錯的題目。",
-      "approach": "以「鞋貓劍客 AI 修練場」的地圖組織練習，提供錯題本，並標示公告試題、學習指引和模擬題來源。",
-      "result": "練習網站已上線，提供修練地圖、錯題本與官方學習資源入口。",
-      "status": "已上線",
-      "statusKey": "live",
-      "tags": [
-        "iPAS",
-        "AI 應用",
-        "自主學習"
-      ],
-      "links": [
-        {
-          "label": "進入 AI 修練場",
-          "url": "https://upsky0210.github.io/iPas/"
-        }
-      ],
-      "verification": {
-        "level": "verified-partial",
-        "levelLabel": "已確認公開首頁",
-        "date": "2026-12-02",
-        "note": "公開首頁可開啟，說明依首頁所列功能與資源整理。"
-      }
-    },
-    {
       "approach": "把校內紙本《英語千字王》和原站錄音做成「溪口英語探險隊」，讓學生透過探險地圖進入單字練習，並用錯題本回顧。",
       "audience": "國小學生",
       "displayNote": "紙本原作是校內其他老師製作的，Upsky 做的是網站數位化。展示必須照實註明，不得寫成他的原創教材內容。",
       "id": "english-1000-words",
       "links": [
         {
-          "label": "千字王網站",
+          "label": "進入英語探險隊",
           "url": "https://upsky0210.github.io/ENG-TE/"
         }
       ],
-      "name": "英文千字王",
+      "name": "溪口英語探險隊",
       "problem": "校內既有的千字王紙本教材未按年級程度組織，學生使用率低、不易反覆練習。",
       "related": [
         "english-speaking-coach"
@@ -380,7 +352,7 @@
       "name": "史地讚（台灣社會學習）",
       "problem": "學生複習台灣歷史與地理時，需要一個能回頭查找的線上學習入口。",
       "related": [],
-      "result": "作品島教材區收錄了史地讚的網站入口。開啟站內教材前會先進入 Google 登入頁。",
+      "result": "作品島闖關練習區收錄了史地讚的網站入口。開啟站內教材前會先進入 Google 登入頁。",
       "status": "已上線（公開層需登入）",
       "statusKey": "noted",
       "subzone": "社會",
@@ -431,6 +403,71 @@
         "note": "GitHub Pages 線上版實際開啟確認，repo 亦存在。"
       },
       "zone": "subjects"
+    },
+    {
+      "id": "geometry-area",
+      "name": "幾何魔法劇場",
+      "zone": "guides",
+      "audience": "國小與國中學生",
+      "approach": "圖解面積秒懂教室：每一題以一鏡到底的 SVG 動態圖解呈現輔助線、割補平移、旋轉拼貼與重疊抵銷，並搭配中文語音講解。",
+      "result": "解說動畫館已在 GitHub Pages 上線，目前共 20 部動畫（國小 18 部、國中 2 部）。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "數學",
+        "面積",
+        "動畫圖解"
+      ],
+      "links": [
+        {
+          "label": "觀看解說動畫",
+          "url": "https://upsky0210.github.io/geometry-area/"
+        },
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/upsky0210/geometry-area"
+        }
+      ],
+      "preview": "assets/previews/geometry-area.webp",
+      "verification": {
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-16",
+        "note": "公開首頁可開啟，動畫數量依首頁節目單；說明依 repo 的 README 整理。"
+      }
+    },
+    {
+      "id": "xk-notes",
+      "name": "國小圖解筆記",
+      "zone": "guides",
+      "audience": "國小五、六年級學生",
+      "approach": "依科目與年級整理的圖解筆記：國語（五、六年級修辭、閱讀與寫作）、英語（五、六年級單元句型與圖解單字，另有跨年級文法主題統整）、數學（六年級概念圖解與解題方法）。",
+      "result": "筆記入口已在 GitHub Pages 上線，可先選科目再選年級。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "國語",
+        "英語",
+        "數學",
+        "圖解筆記"
+      ],
+      "links": [
+        {
+          "label": "打開圖解筆記",
+          "url": "https://upsky0210.github.io/XK-Notes/"
+        },
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/upsky0210/XK-Notes"
+        }
+      ],
+      "preview": "assets/previews/xk-notes.webp",
+      "verification": {
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-16",
+        "note": "公開首頁與三科入口可開啟，說明依頁面文字整理。"
+      }
     },
     {
       "approach": "自己做一套無廣告的遊戲集合站放在 Google Sites，共 17 個子頁；製作方式是與 Codex、Antigravity IDE 討論規劃，再用 Open Design 與 Codex CLI／Gemini CLI 美化修正。",
@@ -511,6 +548,10 @@
         {
           "label": "進入棋藝教室",
           "url": "https://sites.google.com/st.skps.tp.edu.tw/chess-skills/%E9%A6%96%E9%A0%81"
+        },
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/upsky0210/board-games"
         }
       ],
       "verification": {
@@ -577,6 +618,98 @@
         "note": "GitHub Pages 已公開可玩；尚未放進 Google Sites 學生入口（缺分發，非缺部署）。"
       },
       "zone": "games"
+    },
+    {
+      "id": "icecliff",
+      "name": "冰崖防衛戰",
+      "zone": "games",
+      "subzone": "遊戲",
+      "audience": "學生",
+      "approach": "守住南極冰崖的 3D 動作遊戲：滑鼠瞄準投擲、A／D 左右移動，引爆海上的紅色炸藥桶可觸發連鎖轟炸，逐波擊退來襲的虎鯨。以 Phaser 與 Three.js 製作。",
+      "result": "已在 GitHub Pages 上線，可直接遊玩。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "3D 遊戲",
+        "動作遊戲"
+      ],
+      "links": [
+        {
+          "label": "直接玩",
+          "url": "https://upsky0210.github.io/icecliff/"
+        },
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/upsky0210/icecliff"
+        }
+      ],
+      "preview": "assets/previews/icecliff.webp",
+      "verification": {
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-16",
+        "note": "公開首頁可開啟並顯示開始畫面，說明依遊戲內文字整理。"
+      }
+    },
+    {
+      "id": "benji",
+      "name": "Benji 的溫馨樹屋",
+      "zone": "games",
+      "subzone": "遊戲",
+      "audience": "學生",
+      "approach": "悠閒的貓咪三消遊戲：滑動或點擊交換材料，收集樹葉、水果、木材與毛球打造樹屋；連消可為「貓咪狂熱」集氣，另有溫馨漫遊模式。以 Phaser 製作。",
+      "result": "已在 GitHub Pages 上線，可直接遊玩。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "休閒遊戲",
+        "三消"
+      ],
+      "links": [
+        {
+          "label": "直接玩",
+          "url": "https://upsky0210.github.io/Benji/"
+        },
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/upsky0210/Benji"
+        }
+      ],
+      "preview": "assets/previews/benji.webp",
+      "verification": {
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-16",
+        "note": "公開首頁可開啟，說明依遊戲內文字整理。"
+      }
+    },
+    {
+      "id": "ipas",
+      "name": "iPAS AI 應用規劃師（鞋貓劍客 AI 修練場）",
+      "zone": "tools",
+      "audience": "準備 iPAS AI 應用規劃師認證的學習者",
+      "problem": "準備 iPAS AI 應用規劃師認證時，需要有地方練習題目，也要能回頭複習答錯的題目。",
+      "approach": "以「鞋貓劍客 AI 修練場」的地圖組織練習，提供錯題本，並標示公告試題、學習指引和模擬題來源。",
+      "result": "練習網站已上線，提供修練地圖、錯題本與官方學習資源入口。",
+      "status": "已上線",
+      "statusKey": "live",
+      "tags": [
+        "iPAS",
+        "AI 應用",
+        "自主學習"
+      ],
+      "links": [
+        {
+          "label": "進入 AI 修練場",
+          "url": "https://upsky0210.github.io/iPas/"
+        }
+      ],
+      "verification": {
+        "level": "verified-partial",
+        "levelLabel": "已確認公開首頁",
+        "date": "2026-12-02",
+        "note": "公開首頁可開啟，說明依首頁所列功能與資源整理。"
+      }
     },
     {
       "approach": "純前端工具（無後端、照片不上傳）：照片轉 2D 像素馬賽克、拼豆／積木施工圖（A4 列印、色號統計）、可 360° 旋轉的 3D 方塊作品與方塊人偶；可匯出 PNG、GLB、STL、USDZ。",

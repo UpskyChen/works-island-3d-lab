@@ -26,20 +26,20 @@ const PLANS = {
   wide: {
     minWidth: 1000, nodes: 'names', margin: 34, gap: 46, squeezeX: 1, squeezeY: 1,
     width: (n, sub) => (sub ? 540 : 170 + n * 30), jitter: 50,
-    anchors: { campus: [240, 210], subjects: [800, 240], tools: [200, 640], games: [600, 700], frozen: [1000, 640], growth: [1170, 220] },
-    walkways: [['campus', 'subjects'], ['subjects', 'frozen'], ['frozen', 'games'], ['games', 'tools'], ['tools', 'campus'], ['growth', 'frozen']]
+    anchors: { campus: [240, 210], subjects: [800, 240], tools: [200, 640], games: [600, 700], frozen: [1000, 640], guides: [1170, 220] },
+    walkways: [['campus', 'subjects'], ['subjects', 'frozen'], ['frozen', 'games'], ['games', 'tools'], ['tools', 'campus'], ['guides', 'frozen']]
   },
   medium: {
     minWidth: 600, nodes: 'names', margin: 28, gap: 40, squeezeX: 1, squeezeY: 0.5,
     width: (n, sub) => (sub ? 520 : 160 + n * 25), jitter: 40,
-    anchors: { subjects: [400, 200], campus: [190, 560], tools: [610, 560], games: [200, 880], frozen: [600, 880], growth: [400, 1160] },
-    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['growth', 'frozen']]
+    anchors: { subjects: [400, 200], campus: [190, 560], tools: [610, 560], games: [200, 880], frozen: [600, 880], guides: [400, 1160] },
+    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['guides', 'frozen']]
   },
   narrow: {
     minWidth: 0, nodes: 'numbers', margin: 14, gap: 22, squeezeX: 1, squeezeY: 0.15,
     width: (n, sub) => (sub ? 330 : 110 + n * 14), jitter: 24,
-    anchors: { subjects: [210, 170], campus: [110, 430], tools: [310, 430], games: [110, 640], frozen: [310, 640], growth: [210, 820] },
-    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['growth', 'frozen']]
+    anchors: { subjects: [210, 170], campus: [110, 430], tools: [310, 430], games: [110, 640], frozen: [310, 640], guides: [210, 820] },
+    walkways: [['subjects', 'tools'], ['tools', 'frozen'], ['frozen', 'games'], ['games', 'campus'], ['campus', 'subjects'], ['guides', 'frozen']]
   }
 };
 const CELL_ORDER = (old.layouts && old.layouts.wide && old.layouts.wide.cellOrder) || {};
