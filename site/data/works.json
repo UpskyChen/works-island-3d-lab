@@ -748,6 +748,36 @@
       "zone": "tools"
     },
     {
+      "approach": "2D 像素橫向 MMORPG 教學原型（Phaser）：移動／跳躍／攻擊／技能、第一章「霧港試煉」任務線、多人 WebSocket 同步、背包／裝備／商店／金幣／升級、Google 登入雛形與訪客存檔、SQLite 持久化與備份還原，以及教師管理面板（線上玩家、聊天紀錄、公告、靜音、踢出、備份、測試回饋 CSV 匯出）。",
+      "audience": "學生（試玩）／教師（管理）",
+      "displayNote": "教學原型曾在 Beta v0.1 完成後暫停，目前已重啟開發。",
+      "id": "penglai-online",
+      "links": [
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/upsky0210/penglai-online"
+        }
+      ],
+      "name": "蓬萊異聞錄 Online",
+      "problem": "想給學生一個可以多人一起玩、老師能控場與收集回饋的教學遊戲世界。",
+      "related": [],
+      "result": "Beta v0.1 完成（repo 55 個 commits），目標是讓第一章可以給學生試玩。",
+      "status": "重啟開發中・未公開部署",
+      "statusKey": "development",
+      "tags": [
+        "MMORPG",
+        "教學原型",
+        "教師管理面板"
+      ],
+      "verification": {
+        "level": "repo-checked",
+        "levelLabel": "repo 已確認",
+        "date": "2026-10-26",
+        "note": "當時經 repo 確認，Beta v0.1 已完成，累計 55 次提交。"
+      },
+      "zone": "frozen"
+    },
+    {
       "approach": "2026-05 自製的個人 AI 專案工作台（Vite 靜態站，資料存 localStorage）：專案狀態、情緒阻力、下一步、日誌，以及 Markdown／CSV 匯出與 JSON 備份還原。「情緒阻力」是它原本就設計的欄位，用來記錄每個專案卡住的心理阻力，是本工具的特色，照實呈現。",
       "audience": "站主自用",
       "id": "ai-workbench",
@@ -802,36 +832,6 @@
         "levelLabel": "repo 已確認",
         "date": "2026-10-26",
         "note": "當時經 repo 唯讀確認，個人版與學校網域版功能已完成。"
-      },
-      "zone": "frozen"
-    },
-    {
-      "approach": "2D 像素橫向 MMORPG 教學原型（Phaser）：移動／跳躍／攻擊／技能、第一章「霧港試煉」任務線、多人 WebSocket 同步、背包／裝備／商店／金幣／升級、Google 登入雛形與訪客存檔、SQLite 持久化與備份還原，以及教師管理面板（線上玩家、聊天紀錄、公告、靜音、踢出、備份、測試回饋 CSV 匯出）。",
-      "audience": "學生（試玩）／教師（管理）",
-      "displayNote": "教學原型曾在 Beta v0.1 完成後暫停，目前已重啟開發。",
-      "id": "penglai-online",
-      "links": [
-        {
-          "label": "GitHub repo",
-          "url": "https://github.com/upsky0210/penglai-online"
-        }
-      ],
-      "name": "蓬萊異聞錄 Online",
-      "problem": "想給學生一個可以多人一起玩、老師能控場與收集回饋的教學遊戲世界。",
-      "related": [],
-      "result": "Beta v0.1 完成（repo 55 個 commits），目標是讓第一章可以給學生試玩。",
-      "status": "重啟開發中・未公開部署",
-      "statusKey": "development",
-      "tags": [
-        "MMORPG",
-        "教學原型",
-        "教師管理面板"
-      ],
-      "verification": {
-        "level": "repo-checked",
-        "levelLabel": "repo 已確認",
-        "date": "2026-10-26",
-        "note": "當時經 repo 確認，Beta v0.1 已完成，累計 55 次提交。"
       },
       "zone": "frozen"
     }

@@ -2,15 +2,15 @@
 // 各區頂面是主色，崖面是同色系的深色。
 
 const LIGHT = {
-  // 方案 B「日出航線」：沿著逛的順序（校園 → 闖關 → 圖解 → 遊戲 → 工具 → 典藏）由暖到綠，
-  // 典藏館用漂流木暖灰；六色都避開海水的青藍色相，島不會融進海裡
+  // 「彩虹航線」：沿著逛的順序（校園 → 闖關 → 圖解 → 遊戲 → 工具 → 典藏）排成紅、橙、黃、綠、紫，
+  // 典藏館用偏暖的漂流木色；紫色和其他五色都避開海水的青藍色相，島不會融進海裡
   zones: {
-    campus: { top: '#ee7f5f', cliff: '#c05030' },
-    subjects: { top: '#f3a953', cliff: '#bc7b2f' },
-    guides: { top: '#efcb5e', cliff: '#c09c30' },
-    games: { top: '#a8cf6a', cliff: '#7eaa37' },
-    tools: { top: '#6cc08f', cliff: '#419765' },
-    frozen: { top: '#c8beb0', cliff: '#9d8b72' }
+    campus: { top: '#ee6f5c', cliff: '#bf4a38' },
+    subjects: { top: '#f5a548', cliff: '#bd7826' },
+    guides: { top: '#f3d05a', cliff: '#c29d2c' },
+    games: { top: '#9dcf62', cliff: '#72a535' },
+    tools: { top: '#a98ddc', cliff: '#7b5fb4' },
+    frozen: { top: '#cfb998', cliff: '#a08b68' }
   },
   fallbackZone: { top: '#9cc58a', cliff: '#5f8a4f' }, // 資料檔日後新增分區、這裡還沒配色時
   islet: { top: '#b5c48f', cliff: '#8aa054' }, // 小浮島改成淡橄欖色，不跟綠色的島搶
