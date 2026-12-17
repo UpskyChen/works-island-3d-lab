@@ -22,16 +22,16 @@ const seed = process.argv[2] || old.seed || 'works-island-v3';
 
 // 三種版面的基本設定（方案 B「一條航線逛到底」）。
 // route 是逛的順序，三種螢幕都一樣；步道沿著 route 串成一條，不交叉。
-// anchors 是各島的大致方位：桌機由左到右上下起伏，平板與手機左右交錯往下走。
+// anchors 是各島的大致方位：桌機從左上往右下斜著走、一高一低交錯（斜坡階梯），平板與手機左右交錯往下走。
 // 島的大小：內容框（含留白）的面積 ≈ area ×（作品數＋1），每件作品分到的地差不多大；
 // aspect 是島的寬高比範圍，避免細長條。squeeze 是往群島中心收攏的力道，小一點才保得住航線形狀。
 const ROUTE = ['campus', 'subjects', 'guides', 'games', 'tools', 'frozen'];
 const routeWalkways = () => ROUTE.slice(1).map((id, i) => [ROUTE[i], id]);
 const PLANS = {
   wide: {
-    minWidth: 1000, nodes: 'names', margin: 34, gap: 52, squeezeX: 0.3, squeezeY: 0.3,
+    minWidth: 1000, nodes: 'names', margin: 34, gap: 52, squeezeX: 0.15, squeezeY: 0.15,
     area: 21000, aspect: [1.15, 1.9],
-    anchors: { campus: [80, 250], subjects: [330, 560], guides: [580, 250], games: [810, 570], tools: [1040, 260], frozen: [1240, 560] },
+    anchors: { campus: [150, 190], subjects: [360, 420], guides: [590, 230], games: [760, 520], tools: [990, 350], frozen: [1100, 650] },
     walkways: routeWalkways()
   },
   medium: {

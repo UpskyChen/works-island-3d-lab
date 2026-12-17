@@ -26,12 +26,12 @@
   --cloud-top: rgba(255, 255, 255, .5);
 
   /* 分區色票：地塊頂面／側面／深色字 */
-  --z-campus-top: #ee7f5f; --z-campus-side: #c05030; --z-campus-ink: #c0401b;
-  --z-subjects-top: #f3a953; --z-subjects-side: #bc7b2f; --z-subjects-ink: #9c5e16;
-  --z-games-top: #a8cf6a; --z-games-side: #7eaa37; --z-games-ink: #557425;
-  --z-tools-top: #6cc08f; --z-tools-side: #419765; --z-tools-ink: #347951;
-  --z-frozen-top: #c8beb0; --z-frozen-side: #9d8b72; --z-frozen-ink: #786954;
-  --z-guides-top: #efcb5e; --z-guides-side: #c09c30; --z-guides-ink: #816612;
+  --z-campus-top: #ee6f5c; --z-campus-side: #bf4a38; --z-campus-ink: #b8402c;
+  --z-subjects-top: #f5a548; --z-subjects-side: #bd7826; --z-subjects-ink: #9a5a12;
+  --z-games-top: #9dcf62; --z-games-side: #72a535; --z-games-ink: #50721f;
+  --z-tools-top: #a98ddc; --z-tools-side: #7b5fb4; --z-tools-ink: #6a4aa6;
+  --z-frozen-top: #cfb998; --z-frozen-side: #a08b68; --z-frozen-ink: #7a6748;
+  --z-guides-top: #f3d05a; --z-guides-side: #c29d2c; --z-guides-ink: #7f6510;
 
   --st-live-bg: #dcf0de; --st-live-ink: #22603a;
   --st-noted-bg: #fbeac2; --st-noted-ink: #765006;
@@ -71,8 +71,8 @@
     --z-campus-top: #6f392a; --z-campus-side: #4e281d; --z-campus-ink: #ef8d71;
     --z-subjects-top: #6f4f2a; --z-subjects-side: #4e371d; --z-subjects-ink: #eb9f47;
     --z-games-top: #546f2a; --z-games-side: #3b4e1d; --z-games-ink: #a5cd65;
-    --z-tools-top: #2e6b47; --z-tools-side: #204b32; --z-tools-ink: #70c292;
-    --z-frozen-top: #5a4f3f; --z-frozen-side: #3f372c; --z-frozen-ink: #b4a693;
+    --z-tools-top: #4b3a6e; --z-tools-side: #352950; --z-tools-ink: #b9a2e6;
+    --z-frozen-top: #5c4f3a; --z-frozen-side: #40372a; --z-frozen-ink: #c4b293;
     --z-guides-top: #6f5e2a; --z-guides-side: #4e421d; --z-guides-ink: #ebc247;
 
     --st-live-bg: #1e3d29; --st-live-ink: #a6e0b4;
